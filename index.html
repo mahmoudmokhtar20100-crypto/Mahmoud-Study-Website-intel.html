@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mahmoud Study System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= INTRO ================= -->
+
+<section id="intro">
+
+    <div class="intro-content">
+
+        <div class="intro-line">「 DISCIPLINE CREATES POWER 」</div>
+
+        <h1 id="welcomeText"></h1>
+
+        <p>
+            YOUR STUDY JOURNEY STARTS NOW
+            <br>
+            <span>رحلة مذاكرتك تبدأ الآن</span>
+        </p>
+
+        <button id="enterBtn">
+            ENTER STUDY
+            <span>➜</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN WEBSITE ================= -->
+
+<main id="mainWebsite">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MAHMOUD<span>.</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#dashboard">Dashboard</a>
+            <a href="#timer">Timer</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#stats">Statistics</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section id="dashboard" class="dashboard">
+
+        <div class="hero">
+
+            <div>
+
+                <p class="red-text">
+                    WELCOME BACK
+                </p>
+
+                <h2>
+                    PROGRAMMER<br>
+                    <span>MAHMOUD</span>
+                </h2>
+
+                <p class="description">
+                    Organize your time. Focus on your goals.
+                    Become stronger every day.
+                    <br>
+                    نظم وقتك، ركز على أهدافك، وطور نفسك كل يوم.
+                </p>
+
+            </div>
+
+
+            <div class="level-card">
+
+                <div class="level-title">
+
+                    <span id="levelText">
+                        LEVEL 01
+                    </span>
+
+                    <span id="xpText">
+                        0 / 100 XP
+                    </span>
+
+                </div>
+
+                <div class="xp-bar">
+
+                    <div id="xpProgress"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">⏱️</div>
+
+                <h3 id="studyHours">
+                    0
+                </h3>
+
+                <p>
+                    Study Hours
+                    <br>
+                    ساعات المذاكرة
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">✅</div>
+
+                <h3 id="completedTasks">
+                    0
+                </h3>
+
+                <p>
+                    Completed Tasks
+                    <br>
+                    المهام المكتملة
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">🔥</div>
+
+                <h3 id="streak">
+                    0
+                </h3>
+
+                <p>
+                    Day Streak
+                    <br>
+                    أيام متتالية
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">🎯</div>
+
+                <h3 id="todayProgress">
+                    0%
+                </h3>
+
+                <p>
+                    Today's Progress
+                    <br>
+                    إنجاز اليوم
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MISSION -->
+
+        <div class="section-title">
+
+            <span></span>
+
+            TODAY'S MISSION
+
+            <span></span>
+
+        </div>
+
+
+        <div class="mission">
+
+            <div>
+
+                <p class="red-text">
+                    CURRENT OBJECTIVE
+                </p>
+
+                <h3>
+                    Master Your Time
+                </h3>
+
+                <p>
+                    Complete your study sessions and
+                    stay focused on your goals.
+                    <br>
+                    أنجز جلسات المذاكرة وحافظ على تركيزك.
+                </p>
+
+            </div>
+
+            <button
+                class="start-btn"
+                onclick="scrollToTimer()">
+
+                START FOCUS
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TIMER ================= -->
+
+    <section id="timer" class="content-section">
+
+        <div class="section-title">
+
+            <span></span>
+
+            FOCUS TIMER
+
+            <span></span>
+
+        </div>
+
+
+        <div class="timer-container">
+            <div class="current-subject">
+    <span>CURRENT SUBJECT</span>
+    <strong id="currentSubject">NO SUBJECT SELECTED</strong>
+    <small>المادة الحالية</small>
+</div>
+
+            <div class="timer-display">
+
+                <span id="timerHours">
+                    00
+                </span>
+
+                :
+
+                <span id="timerMinutes">
+                    30
+                </span>
+
+                :
+
+                <span id="timerSeconds">
+                    00
+                </span>
+
+            </div>
+
+
+            <div class="timer-inputs">
+
+                <div>
+                    <label>Hours</label>
+
+                    <input
+                        id="hoursInput"
+                        type="number"
+                        min="0"
+                        value="0">
+                </div>
+
+
+                <div>
+                    <label>Minutes</label>
+
+                    <input
+                        id="minutesInput"
+                        type="number"
+                        min="0"
+                        max="59"
+                        value="30">
+                </div>
+
+
+                <div>
+                    <label>Seconds</label>
+
+                    <input
+                        id="secondsInput"
+                        type="number"
+                        min="0"
+                        max="59"
+                        value="0">
+                </div>
+
+            </div>
+
+
+            <div class="timer-buttons">
+
+                <button
+                    class="red-button"
+                    onclick="startTimer()">
+
+                    ▶ START
+
+                </button>
+
+                <button
+                    class="dark-button"
+                    onclick="pauseTimer()">
+
+                    ⏸ PAUSE
+
+                </button>
+
+                <button
+                    class="dark-button"
+                    onclick="resetTimer()">
+
+                    ↻ RESET
+
+                </button>
+
+            </div>
+
+
+            <div class="timer-status">
+
+                <span id="timerStatus">
+                    READY
+                </span>
+
+                <br>
+
+                <small>
+                    Set your time and start your focus session.
+                    <br>
+                    حدد وقتك وابدأ جلسة التركيز.
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SCHEDULE ================= -->
+
+    <section id="schedule" class="content-section">
+
+        <div class="section-title">
+
+            <span></span>
+
+            DAILY SCHEDULE
+
+            <span></span>
+
+        </div>
+
+
+        <div class="add-task">
+
+            <input
+                id="taskName"
+                placeholder="Task / المهمة">
+
+            <input
+                id="taskTime"
+                type="time">
+
+            <button
+                onclick="addTask()">
+
+                + ADD TASK
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="taskList"
+            class="schedule-box">
+
+        </div>
+
+    </section>
+
+
+   
+        <!-- =================================================
+     SUBJECTS
+================================================== -->
+
+<section id="subjects" class="content-section">
+
+    <div class="section-title">
+        <span></span>
+        SUBJECTS
+        <span></span>
+    </div>
+
+
+    <!-- SUBJECT CARDS -->
+
+    <div id="subjectsContainer" class="subjects">
+
+
+        <!-- ARABIC -->
+
+        <div class="subject" data-subject="Arabic">
+
+            <div class="subject-info">
+
+                <h3>
+                    Arabic
+                </h3>
+
+                <p>
+                    اللغة العربية
+                </p>
+
+                <div class="subject-progress">
+
+                    <div class="subject-progress-text">
+
+                        <span>
+                            PROGRESS
+                        </span>
+
+                        <span id="arabicProgress">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="subject-progress-bar">
+
+                        <div
+                            id="arabicProgressBar"
+                            class="subject-progress-fill"
+                            style="width: 0%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button
+    class="subject-start"
+    onclick="startSubjectByName('Arabic')">
+    ▶ START
+</button>
+
+
+                
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HISTORY -->
+
+        <div class="subject" data-subject="History">
+
+            <div class="subject-info">
+
+                <h3>
+                    History
+                </h3>
+
+                <p>
+                    التاريخ
+                </p>
+
+                <div class="subject-progress">
+
+                    <div class="subject-progress-text">
+
+                        <span>
+                            PROGRESS
+                        </span>
+
+                        <span id="historyProgress">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="subject-progress-bar">
+
+                        <div
+                            id="historyProgressBar"
+                            class="subject-progress-fill"
+                            style="width: 0%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="subject-start"
+                    onclick="startSubjectByName('History')">
+
+                    ▶ START
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ENGLISH -->
+
+        <div class="subject" data-subject="English">
+
+            <div class="subject-info">
+
+                <h3>
+                    English
+                </h3>
+
+                <p>
+                    اللغة الإنجليزية
+                </p>
+
+                <div class="subject-progress">
+
+                    <div class="subject-progress-text">
+
+                        <span>
+                            PROGRESS
+                        </span>
+
+                        <span id="englishProgress">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="subject-progress-bar">
+
+                        <div
+                            id="englishProgressBar"
+                            class="subject-progress-fill"
+                            style="width: 0%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="subject-start"
+                    onclick="startSubjectByName('English')">
+
+                    ▶ START
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ADD NEW SUBJECT -->
+
+    <div class="add-subject">
+
+        <input
+            id="newSubject"
+            type="text"
+            placeholder="Add new subject / أضف مادة">
+
+        <button
+            onclick="addSubject()">
+
+            + ADD SUBJECT
+
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- ================= GOALS ================= -->
+
+    <section class="content-section">
+
+        <div class="section-title">
+
+            <span></span>
+
+            TODAY'S GOALS
+
+            <span></span>
+
+        </div>
+
+
+        <div class="goal-box">
+
+            <input
+                id="goalInput"
+                placeholder="Write your goal / اكتب هدفك">
+
+            <button onclick="addGoal()">
+                ADD GOAL
+            </button>
+
+        </div>
+
+
+        <div id="goalList"></div>
+
+    </section>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <section id="stats" class="content-section">
+
+        <div class="section-title">
+
+            <span></span>
+
+            STATISTICS
+
+            <span></span>
+
+        </div>
+
+
+        <div class="statistics">
+
+            <div class="stat">
+
+                <h2 id="weekHours">
+                    0h
+                </h2>
+
+                <p>
+                    This Week
+                    <br>
+                    هذا الأسبوع
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 id="totalXP">
+                    0
+                </h2>
+
+                <p>
+                    Total XP
+                    <br>
+                    النقاط
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 id="successRate">
+                    0%
+                </h2>
+
+                <p>
+                    Success Rate
+                    <br>
+                    نسبة النجاح
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            「 MAHMOUD STUDY SYSTEM 」
+        </p>
+
+        <small>
+            FOCUS • DISCIPLINE • SUCCESS
+        </small>
+
+    </footer>
+
+
+</main>
+
+
+<!-- ================= KAI ROBOT ================= -->
+
+<button
+    id="robotButton"
+    onclick="openAI()">
+
+    🤖
+
+</button>
+
+
+<!-- ================= AI CHAT ================= -->
+
+<div
+    id="aiPanel"
+    class="ai-panel">
+
+    <div class="ai-header">
+
+        <div>
+
+            <strong>
+                KAI
+            </strong>
+
+            <small>
+                AI STUDY ASSISTANT
+            </small>
+
+        </div>
+
+        <button onclick="closeAI()">
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        id="chatMessages"
+        class="chat-messages">
+
+        <div class="bot-message">
+
+            <strong>
+                Hello, I'm KAI. 🤖
+            </strong>
+
+            <br>
+
+            <span>
+                مرحبًا، أنا KAI.
+            </span>
+
+            <br><br>
+
+            <strong>
+                I was created by programmer Mahmoud Ahmed.
+            </strong>
+
+            <br>
+
+            <span>
+                تم إنشائي بواسطة المبرمج محمود أحمد.
+            </span>
+
+            <br><br>
+
+            <strong>
+                I'm here to help you organize your time and studies.
+            </strong>
+
+            <br>
+
+            <span>
+                أنا هنا لمساعدتك في تنظيم وقتك ومذاكرتك.
+            </span>
+
+            <br><br>
+
+            <strong>
+                I want to know how much time you have today.
+            </strong>
+
+            <br>
+
+            <span>
+                أريد معرفة كم من الوقت تمتلك اليوم.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="quick-buttons">
+
+        <button onclick="quickMessage('I have 3 hours today')">
+            3 HOURS
+        </button>
+
+        <button onclick="quickMessage('Make me a study plan')">
+            STUDY PLAN
+        </button>
+
+        <button onclick="quickMessage('I need a break')">
+            BREAK
+        </button>
+
+    </div>
+
+
+    <div class="chat-input">
+
+        <input
+            id="chatInput"
+            placeholder="Ask KAI... / اسأل KAI...">
+
+        <button onclick="sendMessage()">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+<!-- ================= ABOUT WEBSITE BUTTON ================= -->
+
+<button
+    class="about-btn"
+    onclick="openAbout()"
+    title="عن الموقع">
+
+    ⓘ
+
+</button>
+
+
+<!-- ================= ABOUT WEBSITE MODAL ================= -->
+
+<div
+    id="aboutModal"
+    class="about-modal">
+
+    <div class="about-box">
+
+        <!-- HEADER -->
+
+        <div class="about-header">
+
+            <div>
+
+                <span class="about-small">
+                    MAHMOUD STUDY SYSTEM
+                </span>
+
+                <h2>
+                    عن الموقع
+                </h2>
+
+            </div>
+
+            <button
+                class="about-close"
+                onclick="closeAbout()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="about-content">
+
+            <h3>
+                📚 ما هو هذا الموقع؟
+            </h3>
+
+            <p>
+                هذا الموقع تم تصميمه لمساعدة الطلاب
+                على تنظيم وقت المذاكرة وترتيب المواد
+                وتحديد مدة المذاكرة ومتابعة نسبة
+                التقدم في كل مادة.
+            </p>
+
+
+            <h3>
+                👨‍💻 من قام بإنشاء الموقع؟
+            </h3>
+
+            <p>
+
+                تم تصميم وبرمجة الموقع بواسطة:
+
+                <br><br>
+
+                <strong>
+                    محمود أحمد
+                </strong>
+
+                <br>
+
+                المبرمج ومنشئ الموقع.
+
+            </p>
+
+
+            <h3>
+                🎯 لماذا تم إنشاء الموقع؟
+            </h3>
+
+            <p>
+
+                تم إنشاء الموقع بهدف توفير أداة
+                بسيطة تساعد الطالب على تنظيم يومه
+                ومذاكرته بطريقة سهلة، مع تصميم
+                مستوحى من أسلوب الأنمي باللون
+                الأحمر والأسود.
+
+            </p>
+
+
+            <!-- ================= STATUS ================= -->
+
+            <div class="about-warning">
+
+                <h3>
+                    ⚠️ ملاحظات مهمة وحالة الموقع
+                </h3>
+
+
+                <div class="status-item">
+
+                    <span class="status-red">
+                        🔴 الذكاء الاصطناعي
+                    </span>
+
+                    <p>
+
+                        خاصية الذكاء الاصطناعي موجودة
+                        في التصميم، ولكنها غير مكتملة
+                        حاليًا وتحتاج إلى تعديلات،
+                        لذلك قد لا تعمل بالشكل المتوقع.
+
+                    </p>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <span class="status-yellow">
+                        🟡 المؤقت
+                    </span>
+
+                    <p>
+
+                        المؤقت يعمل، ولكن بعض وظائفه
+                        ما زالت تحتاج إلى تحسين وتجربة
+                        على أجهزة ومتصفحات مختلفة.
+
+                    </p>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <span class="status-yellow">
+                        🟡 نسبة تقدم المواد
+                    </span>
+
+                    <p>
+
+                        النسبة المئوية الحالية هي نظام
+                        مبدئي، وتحتاج إلى تطوير أكبر
+                        حتى تعكس مستوى الطالب الحقيقي
+                        بدقة.
+
+                    </p>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <span class="status-yellow">
+                        🟡 إضافة المواد
+                    </span>
+
+                    <p>
+
+                        إضافة المواد تعمل، ولكن ما زالت
+                        هناك بعض التفاصيل التي تحتاج
+                        إلى تحسين في إدارة المواد وحفظها.
+
+                    </p>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <span class="status-yellow">
+                        🟡 التوافق مع الأجهزة
+                    </span>
+
+                    <p>
+
+                        تم تصميم الموقع ليعمل على الهاتف
+                        والكمبيوتر، ولكن قد تظهر بعض
+                        الاختلافات في شكل الموقع حسب
+                        حجم الشاشة والمتصفح.
+
+                    </p>
+
+                </div>
+
+
+                <div class="status-item">
+
+                    <span class="status-yellow">
+                        🟡 الموقع قيد التطوير
+                    </span>
+
+                    <p>
+
+                        قد يتم إضافة خصائص جديدة وتعديل
+                        بعض الخصائص الحالية في الإصدارات
+                        القادمة.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= HONEST MESSAGE ================= -->
+
+            <div class="honest-message">
+
+                <span>
+                    💬
+                </span>
+
+                <p>
+
+                    نحن نؤمن بالوضوح مع المستخدم،
+                    لذلك نوضح أن هذا الإصدار ليس
+                    النسخة النهائية من الموقع،
+                    وما زال تحت التطوير والتحسين.
+
+                </p>
+
+            </div>
+
+
+            <!-- ================= VERSION ================= -->
+
+            <div class="about-footer">
+
+                <span>
+                    الإصدار: 1.0 — نسخة تجريبية
+                </span>
+
+                <span>
+                    المطور: محمود أحمد
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
